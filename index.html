@@ -118,6 +118,11 @@
         <div id="waking-summary-results" class="waking-summary-results" role="status" aria-live="polite" aria-atomic="true"></div>
         <p id="waking-summary-schedule" class="small waking-summary-schedule"></p>
         <p class="small muted">Net change is the difference in daylight during your waking window across the full calendar year, including weekends. No additional sunlight is created, and this is potential daylight exposure, not measured time outdoors.</p>
+        <div class="waking-timeline" aria-labelledby="waking-timeline-title">
+          <div class="waking-timeline-heading"><div><h3 id="waking-timeline-title">Where daylight falls on the clock</h3><p id="waking-timeline-context" class="small muted"></p></div><div id="waking-day-change" class="waking-day-change"></div></div>
+          <div id="waking-clock-bands"></div>
+          <div class="waking-clock-legend" aria-label="Clock band legend"><span><i class="awake-swatch"></i> Awake schedule</span><span><i class="lit-awake-swatch"></i> Daylight while awake</span><span><i class="lit-asleep-swatch"></i> Daylight while asleep</span><span><i class="dark-swatch"></i> Darkness</span></div>
+        </div>
       </section>
 
       <div id="explorer" class="explorer">

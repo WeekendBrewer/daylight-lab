@@ -142,6 +142,23 @@
     if($('waking-summary-results').innerHTML!==values)$('waking-summary-results').innerHTML=values;
     if($('waking-summary-schedule').textContent!==schedule)$('waking-summary-schedule').textContent=schedule;
   }
+  function renderWakingTimeline(a,b){
+    const am=M.dayStats(a,state.schedule), bm=M.dayStats(b,state.schedule), r=M.routine(state.schedule,am.weekend);
+    const change=bm.waking-am.waking;
+    $('waking-timeline-context').textContent=`${dateLabel(a.date)} · ${am.weekend?'Weekend':'Weekday'} routine · local clock time`;
+    $('waking-day-change').innerHTML=`<strong class="${deltaClass(change)}">${esc(signedMinutes(change))}</strong><span> net waking daylight on this date</span>`;
+    const segment=(pair,kind)=>`<span class="clock-segment ${kind}" style="left:${pair[0]/14.4}%;width:${(pair[1]-pair[0])/14.4}%"></span>`;
+    const ticks=Array.from({length:9},(_,i)=>`<span class="clock-tick ${i%2?'clock-tick-minor':''} ${i===0?'clock-tick-start':i===8?'clock-tick-end':''}" style="left:${i*12.5}%">${esc(state.time24?(i===8?'24:00':String(i*3).padStart(2,'0')+':00'):(i===0||i===8?'12am':i===4?'12pm':`${(i*3)%12}${i<4?'am':'pm'}`))}</span>`).join('');
+    const guides=r.awake.flatMap(x=>x).filter(x=>x>0&&x<1440).map(x=>`<span class="clock-guide" style="left:${x/14.4}%"></span>`).join('');
+    const track=(segments,kind)=>`<div class="clock-track ${kind}" aria-hidden="true">${segments}${guides}<div class="clock-gridlines"></div></div>`;
+    const row=(day,stats,label,kind)=>{
+      const awake=D.intersectIntervals(day.dayIntervals,r.awake),asleep=D.differenceIntervals(day.dayIntervals,r.awake);
+      const segs=asleep.map(p=>segment(p,'lit-asleep')).join('')+awake.map(p=>segment(p,'lit-awake')).join('');
+      const times=day.sunrise===null||day.sunset===null?`${duration(day.daylightMinutes)} daylight; ${day.sunrise===null?'no sunrise crossing':fmtTime(day.sunrise)} · ${day.sunset===null?'no sunset crossing':fmtTime(day.sunset)}`:`Sunrise ${fmtTime(day.sunrise)} · Sunset ${fmtTime(day.sunset)}`;
+      return `<div class="clock-band-row"><div class="clock-band-label"><strong>${esc(label)}</strong><span>${esc(times)}</span><b>${esc(duration(stats.waking))} of daylight while awake</b></div>${track(segs,kind)}</div>`;
+    };
+    $('waking-clock-bands').innerHTML=`<div class="clock-ruler">${ticks}</div><div class="clock-band-row"><div class="clock-band-label"><strong>Waking window</strong><span>${esc(fmtTime(r.wake,false))}–${esc(fmtTime(r.sleep,false))}</span></div>${track(r.awake.map(p=>segment(p,'awake-window')).join(''),'awake-track')}</div>${row(a,am,'Baseline · '+policyName(state.baseline),'daylight-track')}${row(b,bm,'Scenario · '+policyName(state.policy),'daylight-track')}`;
+  }
   function dayReadout(a,b){return `<div><span class="stat-label">${esc(dateLabel(a.date))}</span><span>${esc(city().name)}</span></div><div><span class="stat-label">Baseline · ${esc(offsetLabel(a.offset))}</span><span>${esc(fmtTime(a.sunrise))} – ${esc(fmtTime(a.sunset))}</span></div><div><span class="stat-label">Scenario · ${esc(offsetLabel(b.offset))}</span><span>${esc(fmtTime(b.sunrise))} – ${esc(fmtTime(b.sunset))}</span></div><div><span class="stat-label">Daylight unchanged</span><span>${esc(duration(a.daylightMinutes))}</span></div>${state.twilight?`<div><span class="stat-label">Scenario civil dawn / dusk</span><span>${esc(fmtTime(b.dawn))} / ${esc(fmtTime(b.dusk))}</span></div>`:''}`;}
   function renderAtlas(){
     const {a,b}=annuals(), selected=D.dayIndex(state.date);
@@ -353,7 +370,7 @@
     try{
       hideTooltip();D.setTilt(state.tilt);syncControls();
       $('planet-banner').hidden=state.tilt===null;$('planet-banner-text').textContent=state.tilt===null?'':`Hypothetical Earth · ${state.tilt.toFixed(2)}° axial tilt · all views use this geometry`;
-      const a=solar(city(),state.baseline),b=solar(city(),state.policy);renderHeader(a,b);renderWakingSummary();
+      const a=solar(city(),state.baseline),b=solar(city(),state.policy);renderHeader(a,b);renderWakingSummary();renderWakingTimeline(a,b);
       if(state.tab==='atlas')renderAtlas();else if(state.tab==='clock')renderClock(a,b);else if(state.tab==='map')renderMap();else if(state.tab==='simulator')renderSimulator();else if(state.tab==='compare')renderCompare();else window.DaylightPlanetUI.render(city(),state.date,state.tilt);
     }catch(error){console.error(error);notify('This view could not be calculated. Reset the view or check the location, date, and time-zone settings.');}
   }

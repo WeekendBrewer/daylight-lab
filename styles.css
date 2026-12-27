@@ -548,3 +548,20 @@ dialog::backdrop { background: #14282170; backdrop-filter: blur(3px); }
 @media(max-width:900px){.waking-summary-results{grid-template-columns:repeat(2,minmax(0,1fr));}.waking-summary-heading{align-items:flex-start;}}
 @media(max-width:550px){.waking-summary{padding:15px 13px;margin-bottom:18px;}.waking-summary-heading{display:grid;gap:9px;}.waking-summary-heading .button-quiet{justify-self:start;white-space:normal}.waking-result{padding:10px;}.waking-result .stat-value{font-size:1.45rem;}.waking-net .stat-value{font-size:1.7rem;}.waking-result .stat-note{font-size:.72rem;}}
 @media print{.waking-summary{break-inside:avoid;}.waking-summary-heading .button-quiet{display:none;}}
+
+/* Shared clock ruler: align all three bands to true local clock time. */
+.waking-timeline{margin-top:17px;border-top:1px solid #c4d4c5;padding-top:16px;}
+.waking-timeline-heading{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:13px;}
+.waking-timeline-heading h3{font-size:1.1rem;margin-bottom:3px;color:var(--ink);}
+.waking-day-change{display:flex;align-items:baseline;gap:6px;flex-wrap:wrap;justify-content:flex-end;font-size:.77rem;text-align:right;color:var(--muted);}
+.waking-day-change strong{font-family:var(--serif);font-size:1.35rem;color:var(--ink);white-space:nowrap;}
+.clock-ruler{position:relative;height:22px;margin:0 1px 3px;color:var(--muted);font-size:.72rem;}
+.clock-tick{position:absolute;transform:translateX(-50%);white-space:nowrap;}.clock-tick-start{transform:none}.clock-tick-end{transform:translateX(-100%)}
+.clock-band-row{margin-bottom:10px;}.clock-band-label{display:flex;gap:6px 12px;justify-content:space-between;flex-wrap:wrap;align-items:baseline;margin-bottom:4px;font-size:.73rem;color:var(--muted);}
+.clock-band-label strong{color:var(--ink);font-size:.82rem;}.clock-band-label b{font-weight:650;color:var(--positive);margin-left:auto;}
+.clock-track{position:relative;height:23px;border-radius:7px;background:#15283f;overflow:hidden;box-shadow:inset 0 0 0 1px #102e3e16;}.clock-track.awake-track{height:15px;background:#d8e2d9;}
+.clock-segment{position:absolute;top:0;bottom:0;}.clock-segment.awake-window,.awake-swatch{background:#73b89a;}.clock-segment.lit-awake,.lit-awake-swatch{background:#e8b94f;}.clock-segment.lit-asleep,.lit-asleep-swatch{background:repeating-linear-gradient(135deg,#f8e8bd 0px,#f8e8bd 4px,#d7b978 4px,#d7b978 7px);}.dark-swatch{background:#15283f;}
+.clock-guide{position:absolute;top:0;bottom:0;width:2px;background:#fff;box-shadow:0 0 0 1px #18363345;z-index:2;}.awake-track .clock-guide{background:#255b48;box-shadow:none;}
+.clock-gridlines{position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(to right,transparent 0,transparent calc(12.5% - 1px),#ffffff45 calc(12.5% - 1px),#ffffff45 12.5%);z-index:1;}
+.waking-clock-legend{display:flex;flex-wrap:wrap;gap:6px 13px;font-size:.72rem;color:var(--muted);margin-top:12px;}.waking-clock-legend span{display:inline-flex;align-items:center;gap:5px;}.waking-clock-legend i{width:15px;height:11px;border-radius:3px;display:inline-block;flex:none;}
+@media(max-width:550px){.waking-timeline-heading{display:block;}.waking-day-change{justify-content:flex-start;text-align:left;margin-top:6px;}.clock-tick-minor{display:none;}.clock-band-label{gap:2px 8px;}.clock-band-label b{margin-left:0;display:block;width:100%;}.clock-track{height:26px;}.clock-ruler{font-size:.68rem;}}
