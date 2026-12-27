@@ -1,6 +1,17 @@
 <!doctype html>
 <html lang="en">
 <head>
+<!-- Google Tag Manager -->
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('consent', 'default', {ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});
+  gtag('set', {allow_google_signals:false,allow_ad_personalization_signals:false,page_location:location.origin+location.pathname});
+  gtag('js', new Date());
+</script>
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-5NKQW7RJ"></script>
+<!-- End Google Tag Manager -->
+
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#183633">
@@ -689,7 +700,7 @@ dialog::backdrop { background: #14282170; backdrop-filter: blur(3px); }
       </div>
     </main>
 
-    <footer class="site-footer"><div class="footer-brand"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 15h18M6 15a6 6 0 0 1 12 0M7 19h10" fill="none" stroke="currentColor" stroke-width="1.5"/></svg><span>Designed for curiosity.</span></div><p>Calculated in your browser. No accounts. No tracking.</p><div class="footer-links"><a href="#" data-offline-doc="calculations" target="_blank" rel="noopener">Calculation notes</a><a href="#" data-offline-doc="sources" target="_blank" rel="noopener">Sources</a></div></footer>
+    <footer class="site-footer"><div class="footer-brand"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 15h18M6 15a6 6 0 0 1 12 0M7 19h10" fill="none" stroke="currentColor" stroke-width="1.5"/></svg><span>Designed for curiosity.</span></div><p>Calculated in your browser. No accounts. This site uses website analytics; your calculations remain local.</p><div class="footer-links"><a href="#" data-offline-doc="calculations" target="_blank" rel="noopener">Calculation notes</a><a href="#" data-offline-doc="sources" target="_blank" rel="noopener">Sources</a></div></footer>
   </div>
 
   <dialog id="about-dialog" class="about-dialog" aria-labelledby="about-title"><div class="dialog-header"><div><p class="eyebrow">A NOTE ON THE NUMBERS</p><h2 id="about-title">How the lab works.</h2></div><button type="button" class="icon-button dialog-close" data-close-dialog aria-label="Close explanation">×</button></div><div class="dialog-content"><p class="dialog-lead">Daylight saving time changes when daylight appears on a clock. It does not change how much sunlight a place receives.</p><h3>Three policies, one sun</h3><p><strong>Standard time all year</strong> uses the location's fixed standard UTC offset. <strong>Local seasonal rules</strong> uses time-zone rules provided by your browser. <strong>DST all year</strong> is a hypothetical one-hour shift ahead of standard time, including places that do not currently observe DST. A custom offset lets you experiment further.</p><h3>Astronomy, calculated locally</h3><p>Solar calculations use the location, date, and solar geometry. Sunrise and sunset correspond to a solar-center altitude of approximately −0.833°, accounting for the Sun's apparent size and typical refraction. Civil twilight extends to −6°. Terrain, elevation, buildings, clouds, and unusual atmospheric conditions are not modeled.</p><h3>A representative day</h3><p>Local seasonal offsets are sampled at local noon. The charts use a representative 24-hour clock for each date; they do not model skipped or repeated clock hours on transition days. High-latitude locations can have continuous daylight, continuous darkness, or twilight without sunrise.</p><h3>Your routine, your trade-offs</h3><p>The simulator measures overlap between daylight and your chosen activities. A positive change means more daylight in that activity; a negative change means less. Weighted scores reflect your stated preferences, not a medical, economic, or public-policy recommendation.</p><h3>Time zones can change</h3><p>Future and historical results depend on your browser's time-zone database. Treat future years as projections of the available rules. Custom locations use the standard offset and time-zone identifier you supply.</p><div class="source-links"><a href="https://gml.noaa.gov/grad/solcalc/calcdetails.html" target="_blank" rel="noopener">NOAA solar calculation details</a><a href="https://aa.usno.navy.mil/faq/RST_defs" target="_blank" rel="noopener">US Naval Observatory: rise, set, and twilight</a><a href="https://www.iana.org/time-zones" target="_blank" rel="noopener">IANA time-zone database</a><a href="#" data-offline-doc="calculations" target="_blank" rel="noopener">Full calculation notes</a></div></div></dialog>
