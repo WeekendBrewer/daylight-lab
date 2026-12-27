@@ -533,3 +533,18 @@ dialog::backdrop { background: #14282170; backdrop-filter: blur(3px); }
 @media(max-width:600px){.site-shell,.explorer,.view-panel,.planet-wide,.planet-grid,.chart-card{min-width:0;max-width:100%}.planet-grid .planet-space-heading{min-width:0}.planet-grid .planet-actions{max-width:100%}.planet-wide .table-wrap{max-width:100%;overflow-x:auto}.planet-control-heading>div{min-width:0}.planet-control-heading{gap:8px}.planet-number{font-size:2.2rem}.planet-grid .planet-kpis{overflow:hidden}.planet-grid svg,.planet-wide svg{overflow:hidden}}
 /* Keep the visually hidden file picker within the viewport and its label focusable. */
 .planet-actions{position:relative}.planet-actions #fit-file{left:0;top:0}.planet-file-label:focus-within{outline:3px solid var(--focus);outline-offset:3px}.planet-actions:has(#fit-file:focus-visible) .planet-file-label{outline:3px solid var(--focus);outline-offset:3px}
+
+/* At-a-glance annual daylight overlap summary. */
+.waking-summary{margin:0 0 25px;padding:20px 22px 18px;border:1px solid #b7cbb9;border-radius:var(--radius);background:#eef3e9;box-shadow:0 4px 18px #18363308;}
+.waking-summary-heading{display:flex;justify-content:space-between;align-items:center;gap:15px;margin-bottom:13px;}
+.waking-summary-heading h2{font-size:clamp(1.25rem,2.4vw,1.9rem);line-height:1.2;margin:4px 0;color:var(--ink);}
+.waking-summary-heading .eyebrow{color:var(--positive);}
+.waking-summary-results{display:grid;grid-template-columns:1.18fr 1fr 1fr 1fr;gap:9px;}
+.waking-result{padding:13px 14px;min-width:0;background:var(--surface);border:1px solid #d9e2d4;border-radius:12px;}
+.waking-net{border-color:#9ebca2;background:#fffef8;}
+.waking-result .stat-value{font-size:clamp(1.35rem,2.5vw,2.2rem);white-space:normal;overflow-wrap:anywhere;}
+.waking-net .stat-value{font-size:clamp(1.7rem,3.2vw,2.75rem);}
+.waking-summary-schedule{margin:12px 0 3px;color:var(--ink);font-weight:650;}
+@media(max-width:900px){.waking-summary-results{grid-template-columns:repeat(2,minmax(0,1fr));}.waking-summary-heading{align-items:flex-start;}}
+@media(max-width:550px){.waking-summary{padding:15px 13px;margin-bottom:18px;}.waking-summary-heading{display:grid;gap:9px;}.waking-summary-heading .button-quiet{justify-self:start;white-space:normal}.waking-result{padding:10px;}.waking-result .stat-value{font-size:1.45rem;}.waking-net .stat-value{font-size:1.7rem;}.waking-result .stat-note{font-size:.72rem;}}
+@media print{.waking-summary{break-inside:avoid;}.waking-summary-heading .button-quiet{display:none;}}

@@ -79,7 +79,7 @@
     return annualPair;
   }
   function getSummary(location=city()){
-    const key=[location.id,year(),state.baseline,state.policy,state.shift,state.tilt,JSON.stringify(state.schedule)].join('|');
+    const key=[location.id,location.lat,location.lon,location.zone,location.standardOffset,year(),state.baseline,state.policy,state.shift,state.tilt,JSON.stringify(state.schedule)].join('|');
     if(summaryCache.has(key)) return summaryCache.get(key);
     const {a,b}=annuals(location), result=M.compare(a,b,state.schedule);
     if(summaryCache.size>50) summaryCache.clear();summaryCache.set(key,result);return result;
@@ -124,6 +124,23 @@
     const shift=b.offset-a.offset;
     $('hero-summary').innerHTML=`<div><span class="hero-stat-value">${esc(loc.name)}</span><span class="hero-stat-label">${Math.abs(loc.lat).toFixed(1)}° ${loc.lat>=0?'N':'S'} · ${Math.abs(loc.lon).toFixed(1)}° ${loc.lon>=0?'E':'W'}</span></div><div><span class="hero-stat-value">${esc(signedMinutes(shift))}</span><span class="hero-stat-label">Clock shift on this date</span></div>`;
     if(a.offsetFallback || b.offsetFallback) notify('This browser could not resolve the selected time zone. A fixed standard offset is being used.');
+  }
+  function renderWakingSummary(){
+    const {baseline:a,scenario:b,delta:d}=getSummary();
+    const pair=annuals(), shifted=pair.a.reduce((n,day,i)=>n+Number(Math.abs(day.offset-pair.b[i].offset)>.01),0);
+    const avg=d.waking/(a.workdays+a.weekendDays), shiftedAvg=shifted?d.waking/shifted:0;
+    const card=(name,value,note,cl='')=>`<div class="waking-result ${cl}"><span class="stat-label">${esc(name)}</span><strong class="stat-value ${cl==='waking-net'?deltaClass(d.waking):''}">${esc(value)}</strong><span class="stat-note">${esc(note)}</span></div>`;
+    const sign=deltaClass(d.waking), mainLabel=sign==='positive'?'Net waking daylight gained':sign==='negative'?'Net waking daylight lost':'Net waking daylight change';
+    const context=`${city().name} · ${year()} · Scenario minus baseline`;
+    const values=card(mainLabel,hours(d.waking,true),`${signedMinutes(avg)} per calendar day on average`,'waking-net')+
+      card('Baseline waking daylight',hours(a.waking),policyName(state.baseline))+
+      card('Scenario waking daylight',hours(b.waking),policyName(state.policy))+
+      card('Days with a different clock',`${shifted} / ${a.workdays+a.weekendDays}`,shifted?`${signedMinutes(shiftedAvg)} average waking daylight change on shifted days`:'The selected policies use the same clock all year');
+    const s=state.schedule, windowText=(w,e)=>`${fmtTime(w,false)}–${fmtTime(e,false)}`;
+    const schedule=`Waking schedule: ${windowText(s.wake,s.sleep)} weekdays · ${s.weekendEnabled?windowText(s.weekendWake,s.weekendSleep):windowText(s.wake,s.sleep)} weekends${state.tilt===null?'':` · Hypothetical axial tilt ${state.tilt.toFixed(2)}°`}.`;
+    if($('waking-summary-context').textContent!==context)$('waking-summary-context').textContent=context;
+    if($('waking-summary-results').innerHTML!==values)$('waking-summary-results').innerHTML=values;
+    if($('waking-summary-schedule').textContent!==schedule)$('waking-summary-schedule').textContent=schedule;
   }
   function dayReadout(a,b){return `<div><span class="stat-label">${esc(dateLabel(a.date))}</span><span>${esc(city().name)}</span></div><div><span class="stat-label">Baseline · ${esc(offsetLabel(a.offset))}</span><span>${esc(fmtTime(a.sunrise))} – ${esc(fmtTime(a.sunset))}</span></div><div><span class="stat-label">Scenario · ${esc(offsetLabel(b.offset))}</span><span>${esc(fmtTime(b.sunrise))} – ${esc(fmtTime(b.sunset))}</span></div><div><span class="stat-label">Daylight unchanged</span><span>${esc(duration(a.daylightMinutes))}</span></div>${state.twilight?`<div><span class="stat-label">Scenario civil dawn / dusk</span><span>${esc(fmtTime(b.dawn))} / ${esc(fmtTime(b.dusk))}</span></div>`:''}`;}
   function renderAtlas(){
@@ -336,7 +353,7 @@
     try{
       hideTooltip();D.setTilt(state.tilt);syncControls();
       $('planet-banner').hidden=state.tilt===null;$('planet-banner-text').textContent=state.tilt===null?'':`Hypothetical Earth · ${state.tilt.toFixed(2)}° axial tilt · all views use this geometry`;
-      const a=solar(city(),state.baseline),b=solar(city(),state.policy);renderHeader(a,b);
+      const a=solar(city(),state.baseline),b=solar(city(),state.policy);renderHeader(a,b);renderWakingSummary();
       if(state.tab==='atlas')renderAtlas();else if(state.tab==='clock')renderClock(a,b);else if(state.tab==='map')renderMap();else if(state.tab==='simulator')renderSimulator();else if(state.tab==='compare')renderCompare();else window.DaylightPlanetUI.render(city(),state.date,state.tilt);
     }catch(error){console.error(error);notify('This view could not be calculated. Reset the view or check the location, date, and time-zone settings.');}
   }
@@ -397,6 +414,7 @@
   function bind(){
     document.addEventListener('pointermove',e=>{if(!atlasDrag)return;e.preventDefault();const chart=$(atlasDrag.id).querySelector('svg'),r=chart.getBoundingClientRect();const i=clamp(Math.floor(((e.clientX-r.left)/r.width*560-58)/482*atlasDrag.count),0,atlasDrag.count-1);updateDate(D.dateFromDay(atlasDrag.year,i));},{passive:false});
     document.addEventListener('pointerup',()=>{atlasDrag=null;});document.addEventListener('pointercancel',()=>{atlasDrag=null;});
+    $('waking-adjust').addEventListener('click',()=>{state.tab='simulator';render();save();const reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;$('tab-simulator').focus({preventScroll:true});$('explorer').scrollIntoView({behavior:reduce?'auto':'smooth',block:'start'});});
     $('location-select').addEventListener('change',e=>{state.city=e.target.value;queueRender();});
     $('date-input').addEventListener('change',e=>{stopPlay();if(e.target.validity.valid)updateDate(e.target.value);});
     $('baseline-select').addEventListener('change',e=>{state.baseline=e.target.value;queueRender();});
